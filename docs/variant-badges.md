@@ -14,7 +14,7 @@ Small icons in the top-right corner of a Workshop cover image. They show at a gl
 | <img src="./images/badges/badge_halloween_512.png" width="48"> | `halloween` | Halloween edition | orange |
 | <img src="./images/badges/badge_easter_512.png" width="48"> | `easter` | Easter edition | green |
 | <img src="./images/badges/badge_lunar_new_year_512.png" width="48"> | `lunar_new_year` | Lunar New Year edition | gold |
-| <img src="./images/badges/badge_classic_512.png" width="48"> | `classic` | Classic edition, a remake true to the original CS 1.6 map | teal |
+| <img src="./images/badges/badge_classic_512.png" width="48"> | `classic` | Classic edition, a remake true to the original CS 1.6 map ("1.6" on a CRT screen) | teal |
 
 ## Rules
 
