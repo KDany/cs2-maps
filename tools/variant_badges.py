@@ -28,6 +28,7 @@ VARIANTS = {
     'easter': ((130, 205, 120), 'egg'),               # Easter edition
     'night_xmas': ((225, 70, 70), 'tree_moon'),        # Christmas at night: the xmas badge with a moon
     'lunar_new_year': ((215, 170, 60), 'lantern'),   # Lunar New Year edition
+    'classic': ((45, 190, 170), 'crt'),               # Classic edition (a remake true to the original 1.6 map)
 }
 
 def _sun(d, s):
@@ -166,7 +167,20 @@ def _lantern(d, s):
     for x in (0.45, 0.50, 0.55):                       # tassel
         d.line([(s*0.5, s*0.75), (s*x, s*0.88)], fill=GOLD, width=int(s*0.022))
 
-GLYPHS = {'sun': _sun, 'rain': _rain, 'snow': _snow, 'moon': _moon, 'moon_rain': _moon_rain, 'tree': _tree, 'pumpkin': _pumpkin, 'egg': _egg, 'tree_moon': _tree_moon, 'lantern': _lantern}
+def _crt(d, s):
+    # old CRT monitor on a stand, a pixel crosshair cut into its screen
+    T = (0, 0, 0, 0)
+    d.rounded_rectangle([s*0.20, s*0.22, s*0.80, s*0.68], radius=s*0.07, fill=WHITE)      # case
+    d.rounded_rectangle([s*0.27, s*0.29, s*0.73, s*0.61], radius=s*0.05, fill=T)          # screen
+    p = s*0.04                                                                          # pixel size
+    cx, cy = s*0.50, s*0.45
+    for dx, dy in ((0, -2), (0, -1), (0, 1), (0, 2), (-2, 0), (-1, 0), (1, 0), (2, 0)):
+        x, y = cx + dx*p, cy + dy*p
+        d.rectangle([x-p/2, y-p/2, x+p/2, y+p/2], fill=WHITE)
+    d.polygon([(s*0.44, s*0.68), (s*0.56, s*0.68), (s*0.60, s*0.76), (s*0.40, s*0.76)], fill=WHITE)  # neck
+    d.rounded_rectangle([s*0.30, s*0.75, s*0.70, s*0.80], radius=s*0.02, fill=WHITE)      # foot
+
+GLYPHS = {'sun': _sun, 'rain': _rain, 'snow': _snow, 'moon': _moon, 'moon_rain': _moon_rain, 'tree': _tree, 'pumpkin': _pumpkin, 'egg': _egg, 'tree_moon': _tree_moon, 'lantern': _lantern, 'crt': _crt}
 
 def badge(name, size=512):
     accent, glyph = VARIANTS[name]
