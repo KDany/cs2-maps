@@ -1,0 +1,12 @@
+<root>
+  <styles>
+    <include src="file://{resources}/styles/custom_game/credit.css" />
+  </styles>
+
+  <Panel class="CreditRoot" hittest="false">
+    <Panel id="credit" class="Credit Hidden">
+      <Label class="CreditTitle" text="" />
+      <Label class="CreditText" text=" .:35hp_v2 by L0m3r &amp; Godlike · CS2 port by KDany" />
+    </Panel>
+  </Panel>
+</root>
