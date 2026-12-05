@@ -1,4 +1,4 @@
-// Snowy version of hr_dust_blend_floortile_03.vmat (hr_dust_blend_snow_floortile_03.vmat) for a winter variant.
+// Snowy version of hr_dust_tile_02.vmat (hr_dust_tile_02_snow.vmat) for a winter variant.
 // Layers 1 and 2 are the original Dust II ground and the vertex painted sand, unchanged.
 // Layer 3 is a separate snow layer (snow_mix_2, from cobblestone_ground_2a_snow_blend_1.vmat):
 // paint it with the Paint Blend tool wherever the ground should be snowy. Blending and parallax
@@ -24,17 +24,17 @@ Layer0
 	g_flModelTintAmount "1.000"
 	g_vColorTint "[1.000000 1.000000 1.000000 0.000000]"
 
-	//---- Layer 1 (hr_dust_blend_floortile_03 base) ----
+	//---- Layer 1 (hr_dust_tile_02 base) ----
 	TextureAmbientOcclusion1 "materials/default/default_ao.tga"
-	TextureColor1 "materials/de_dust2_long/hr_dust_floortile_03_color.png"
-	TextureNormal1 "materials/de_dust2_long/hr_dust_floortile_03_normal.png"
-	TextureRoughness1 "materials/de_dust2_long/hr_dust_floortile_03_3adbd6d8_rough.png"
+	TextureColor1 "materials/de_dust2_long/hr_dust_tile_02_color.png"
+	TextureNormal1 "materials/default/default_normal.tga"
+	TextureRoughness1 "materials/de_dust2_long/default_7be39f77_rough.png"
 	TextureMetalness1 "[0.000000 0.000000 0.000000 0.000000]"
-	TextureHeight1 "materials/de_dust2_long/hr_dust_floortile_03_blendmod_blend.png" // from TextureBlendModulation: gives the blend edge its pattern
+	TextureHeight1 "materials/de_dust2_long/hr_dust_tile_02_blendmod_blend.png" // from TextureBlendModulation: gives the blend edge its pattern
 	TextureTintMask1 "[1.000000 1.000000 1.000000 0.000000]"
 
 	//---- Layer 2 (dust / sand, vertex painted) ----
-	g_flBlendSoftness2 "0.178"
+	g_flBlendSoftness2 "0.125"
 	TextureAmbientOcclusion2 "materials/default/default_ao.tga"
 	TextureColor2 "materials/de_dust2_long/hr_dust_sand_02_color.png"
 	TextureNormal2 "materials/de_dust2_long/hr_dust_sand_02_normal.png"
@@ -70,9 +70,9 @@ Layer0
 
 	SystemAttributes
 	{
-		PhysicsSurfaceProperties "concrete"
-		PhysicsSurfaceProperties1 "concrete"
-		PhysicsSurfaceProperties2 "sand"
+		PhysicsSurfaceProperties "tile"
+		PhysicsSurfaceProperties1 "tile"
+		PhysicsSurfaceProperties2 "tile"
 		PhysicsSurfaceProperties3 "snow"
 	}
 }

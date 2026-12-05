@@ -1,4 +1,4 @@
-// Snowy version of hr_dust_blend_floortile_01.vmat (hr_dust_blend_snow_floortile_01.vmat) for a winter variant.
+// Snowy version of hr_dust_brick_ground_04.vmat (hr_dust_brick_ground_04_snow.vmat) for a winter variant.
 // Layers 1 and 2 are the original Dust II ground and the vertex painted sand, unchanged.
 // Layer 3 is a separate snow layer (snow_mix_2, from cobblestone_ground_2a_snow_blend_1.vmat):
 // paint it with the Paint Blend tool wherever the ground should be snowy. Blending and parallax
@@ -24,17 +24,17 @@ Layer0
 	g_flModelTintAmount "1.000"
 	g_vColorTint "[1.000000 1.000000 1.000000 0.000000]"
 
-	//---- Layer 1 (hr_dust_blend_floortile_01 base) ----
+	//---- Layer 1 (hr_dust_brick_ground_04 base) ----
 	TextureAmbientOcclusion1 "materials/default/default_ao.tga"
-	TextureColor1 "materials/de_dust2_long/hr_dust_sidewalk01_color.png"
-	TextureNormal1 "materials/de_dust2_long/hr_dust_sidewalk01_normal.png"
-	TextureRoughness1 "materials/de_dust2_long/hr_dust_sidewalk01_b1bb4f61_rough.png"
+	TextureColor1 "materials/de_dust2_long/hr_dust_brick_ground_04_color.png"
+	TextureNormal1 "materials/de_dust2_long/hr_dust_brick_ground_04_normal.png"
+	TextureRoughness1 "materials/de_dust2_long/hr_dust_brick_ground_04_e2990211_rough.png"
 	TextureMetalness1 "[0.000000 0.000000 0.000000 0.000000]"
-	TextureHeight1 "materials/de_dust2_long/hr_dust_sidewalk01_blendmod_blend.png" // from TextureBlendModulation: gives the blend edge its pattern
+	TextureHeight1 "materials/de_dust2_long/hr_dust_brick_ground_04_blendmod_blend.png" // from TextureBlendModulation: gives the blend edge its pattern
 	TextureTintMask1 "[1.000000 1.000000 1.000000 0.000000]"
 
 	//---- Layer 2 (dust / sand, vertex painted) ----
-	g_flBlendSoftness2 "0.071"
+	g_flBlendSoftness2 "0.050"
 	TextureAmbientOcclusion2 "materials/default/default_ao.tga"
 	TextureColor2 "materials/de_dust2_long/hr_dust_sand_02_color.png"
 	TextureNormal2 "materials/de_dust2_long/hr_dust_sand_02_normal.png"

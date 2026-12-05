@@ -1,4 +1,4 @@
-// Snowy version of hr_dust_sand_02.vmat (hr_dust_snow_sand_02.vmat) for a winter variant.
+// Snowy version of hr_dust_sand_02.vmat (hr_dust_sand_02_snow.vmat) for a winter variant.
 // Layers 1 and 2 are the original Dust II ground and the vertex painted sand, unchanged.
 // Layer 3 is a separate snow layer (snow_mix_2, from cobblestone_ground_2a_snow_blend_1.vmat):
 // paint it with the Paint Blend tool wherever the ground should be snowy. Blending and parallax
