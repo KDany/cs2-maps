@@ -2,23 +2,19 @@
 
 Small icons in the top-right corner of a Workshop cover image. They show at a glance which variants of a map exist in the Workshop item.
 
-Each badge says two things:
-- **the background is the time of day:** light = day, dark = night;
-- **the glyph is the weather or the event:** rain, winter, Christmas… For a plain day or night without anything special, the glyph is the sun or the moon.
-
-| Key | Meaning | Day (light) | Night (dark) | Border |
-| :--- | :--- | :---: | :---: | :--- |
-| `day` | Plain day, the default version | <img src="./images/badges/badge_day_512.png" width="48"> | – | yellow |
-| `night` | Plain night | – | <img src="./images/badges/badge_night_512.png" width="48"> | purple |
-| `rain` | Rain | <img src="./images/badges/badge_rain_day_512.png" width="48"> | <img src="./images/badges/badge_rain_night_512.png" width="48"> | blue |
-| `winter` | Winter, snow | <img src="./images/badges/badge_winter_day_512.png" width="48"> | <img src="./images/badges/badge_winter_night_512.png" width="48"> | ice blue |
-| `xmas` | Christmas edition (green tree, gold star) | <img src="./images/badges/badge_xmas_day_512.png" width="48"> | <img src="./images/badges/badge_xmas_night_512.png" width="48"> | red |
-| `halloween` | Halloween edition | <img src="./images/badges/badge_halloween_day_512.png" width="48"> | <img src="./images/badges/badge_halloween_night_512.png" width="48"> | orange |
-| `easter` | Easter edition | <img src="./images/badges/badge_easter_day_512.png" width="48"> | <img src="./images/badges/badge_easter_night_512.png" width="48"> | green |
-| `lunar_new_year` | Lunar New Year edition | <img src="./images/badges/badge_lunar_new_year_day_512.png" width="48"> | <img src="./images/badges/badge_lunar_new_year_night_512.png" width="48"> | gold |
-| `night_rain` | Rainy night, the one combined badge (moon behind the rain cloud) | – | <img src="./images/badges/badge_night_rain_512.png" width="48"> | blue-purple |
-
-On the light (day) background the glyph is drawn in the border colour, on the dark (night) background it is white. The Christmas tree is green and its star gold on both; the Lunar New Year lantern is red and gold on both.
+| Badge | Key | Variant | Border |
+| :---: | :--- | :--- | :--- |
+| <img src="./images/badges/badge_day_512.png" width="48"> | `day` | Day, the default version | yellow |
+| <img src="./images/badges/badge_rain_512.png" width="48"> | `rain` | Rain during the day | blue |
+| <img src="./images/badges/badge_night_512.png" width="48"> | `night` | Clear night | purple |
+| <img src="./images/badges/badge_night_rain_512.png" width="48"> | `night_rain` | Rainy night | blue-purple |
+| <img src="./images/badges/badge_winter_512.png" width="48"> | `winter` | Winter, snow | ice blue |
+| <img src="./images/badges/badge_xmas_512.png" width="48"> | `xmas` | Christmas edition | red |
+| <img src="./images/badges/badge_night_xmas_512.png" width="48"> | `night_xmas` | Christmas edition at night | red |
+| <img src="./images/badges/badge_halloween_512.png" width="48"> | `halloween` | Halloween edition | orange |
+| <img src="./images/badges/badge_easter_512.png" width="48"> | `easter` | Easter edition | green |
+| <img src="./images/badges/badge_lunar_new_year_512.png" width="48"> | `lunar_new_year` | Lunar New Year edition | gold |
+| <img src="./images/badges/badge_classic_512.png" width="48"> | `classic` | Classic edition, a remake true to the original CS 1.6 map ("1.6" on a CRT screen) | teal |
 
 ## Rules
 

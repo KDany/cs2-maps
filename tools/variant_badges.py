@@ -38,6 +38,7 @@ VARIANTS = {
     'easter': ((130, 205, 120), 'egg'),               # Easter edition
     'lunar_new_year': ((215, 170, 60), 'lantern'),   # Lunar New Year edition
     'night_rain': ((120, 140, 245), 'moon_rain'),    # the one exception: a rainy night with its own glyph (night only)
+    'classic': ((45, 190, 170), 'crt'),               # Classic edition (a remake true to the original 1.6 map)
 }
 
 def _sun(d, s):
@@ -171,6 +172,27 @@ def parse(spec):
     night = (time == 'night') or name in ('night', 'night_rain')
     if name == 'day': night = False
     return name, night
+def _crt(d, s):
+    # old CRT monitor on a stand, "1.6" in a blocky pixel font on its screen
+    T = (0, 0, 0, 0)
+    d.rounded_rectangle([s*0.20, s*0.22, s*0.80, s*0.68], radius=s*0.07, fill=WHITE)      # case
+    d.rounded_rectangle([s*0.27, s*0.29, s*0.73, s*0.61], radius=s*0.05, fill=T)          # screen
+    font = {'1': ('.X.', 'XX.', '.X.', '.X.', 'XXX'),
+            '.': ('.', '.', '.', '.', 'X'),
+            '6': ('XXX', 'X..', 'XXX', 'X.X', 'XXX')}
+    text, p = '1.6', s*0.04                                                             # pixel size
+    cols = sum(len(font[c][0]) for c in text) + len(text) - 1
+    x = s*0.50 - cols*p/2; y0 = s*0.45 - 5*p/2
+    for c in text:
+        for row, line in enumerate(font[c]):
+            for col, px in enumerate(line):
+                if px == 'X':
+                    d.rectangle([x + col*p, y0 + row*p, x + (col+1)*p, y0 + (row+1)*p], fill=WHITE)
+        x += (len(font[c][0]) + 1) * p
+    d.polygon([(s*0.44, s*0.68), (s*0.56, s*0.68), (s*0.60, s*0.76), (s*0.40, s*0.76)], fill=WHITE)  # neck
+    d.rounded_rectangle([s*0.30, s*0.75, s*0.70, s*0.80], radius=s*0.02, fill=WHITE)      # foot
+
+GLYPHS = {'sun': _sun, 'rain': _rain, 'snow': _snow, 'moon': _moon, 'moon_rain': _moon_rain, 'tree': _tree, 'pumpkin': _pumpkin, 'egg': _egg, 'tree_moon': _tree_moon, 'lantern': _lantern, 'crt': _crt}
 
 def badge(spec, size=512):
     name, night = parse(spec); light = not night
