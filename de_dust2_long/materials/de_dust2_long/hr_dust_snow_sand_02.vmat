@@ -1,13 +1,21 @@
 // Snowy version of hr_dust_sand_02.vmat (hr_dust_snow_sand_02.vmat) for a winter variant.
 // Layers 1 and 2 are the original Dust II ground and the vertex painted sand, unchanged.
 // Layer 3 is a separate snow layer (snow_mix_2, from cobblestone_ground_2a_snow_blend_1.vmat):
-// paint it with the Paint Blend tool wherever the ground should be snowy.
+// paint it with the Paint Blend tool wherever the ground should be snowy. Blending and parallax
+// settings are the same as in the snowy cobblestone, so the edge of the snow is soft.
 
 Layer0
 {
 	shader "csgo_environment_blend.vfx"
 
 	F_ENABLE_LAYER_3 1
+	F_USE_NEW_BLENDING 1        // height based blending: soft, natural edge between the ground and the snow
+	F_PARALLAX_OCCLUSION 1      // the snow has depth
+	F_PIXEL_DEPTH_OFFSET 1
+
+	//---- Blending (values from cobblestone_ground_2a_snow_blend_1.vmat) ----
+	g_flBlendSoftnessDistanceModifierStrength "1"
+	g_flHorizontalSurfaceTolerance "32"
 
 	//---- Fog ----
 	g_bFogEnabled "1"
@@ -37,7 +45,10 @@ Layer0
 	TextureTintMask2 "[1.000000 1.000000 1.000000 0.000000]"
 
 	//---- Layer 3 (snow_mix_2, snow, vertex painted) ----
-	g_flBlendSoftness3 "0.1"
+	g_flBlendSoftness3 "0.061"
+	g_flHeightMapScale3 "1.649"
+	g_flUnderlyingHeightMapInfluence3 "2"   // the snow settles into the gaps of the ground first
+	g_flParallaxStrength3 "2"
 	g_bSnowLayer3 "1"
 	g_vTexCoordScale3 "[1.300000 1.300000 0.000000 0.000000]"
 	TextureAmbientOcclusion3 "materials/de_dust2_long/snow_mix_2_15bbc94f_ao.png"
