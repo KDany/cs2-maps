@@ -125,6 +125,8 @@ The license only covers my own work. Stock Counter-Strike 2 materials, models, p
 ### Maps based on Valve maps
 Some maps in this repository are derived from official Valve maps. For example, **de_dust2_long** was created from a decompiled version of Valve's **Dust II**, with parts of the original map removed and modified.
 
+**de_dust2_long** is also inspired by the original CS 1.6 [**de_dust2_long**](https://gamebanana.com/mods/83739) by **DelaZ** and **dude**: the idea of a Dust II variant with only the Long part. Thank you for the classic! The CS2 version was built from Valve's Dust II, not from the files of the CS 1.6 map.
+
 - The original Dust II layout, geometry and assets are the property of **Valve Corporation** and are **not** covered by the CC BY-NC-SA 4.0 license.
 - The CC BY-NC-SA 4.0 license only applies to my own changes and additions.
 - If you create a variant of such a map, the Valve-owned parts remain subject to Valve's terms, and you must also credit Valve as the author of the original map.

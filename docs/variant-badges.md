@@ -18,21 +18,24 @@ Small icons in the top-right corner of a Workshop cover image. They show at a gl
 
 ## Rules
 
-- **One badge per map variant.** A variant that combines several things gets a single badge of its own: a rainy night is `night_rain`, not `night` + `rain`. A snowy Christmas map is `xmas`, not `winter` + `xmas`.
-- **The default version gets a badge too** (`day`), so the badges always list every map in the item.
+- **One badge per map variant.** The background gives the time of day, the glyph the weather or event: a rainy night can be the `rain` glyph on the night background (`rain:night`).
+- **The one exception** is `night_rain`, a combined glyph for a rainy night (night only). It is used for Dust II Long (Night) on the cover.
+- **An event wins over the weather.** A snowy Halloween map gets the `halloween` glyph, not `winter`.
+- **The default version gets a badge too** (`day`, or `night` for a map that is night by default), so the badges always list every map in the item.
 - **Order:** the default version first, then the others in the order they were released.
-- A new combination (e.g. a snowy night) gets a new badge in the same style: a dark rounded square, a white glyph and a border colour no other badge uses.
-- **Night versions of a season badge** keep the season's glyph and border colour and add a small crescent moon in the top-right corner (e.g. `night_xmas`). Make one only when a map has both a day and a night version of that season; otherwise the season badge alone is enough.
+- **A new event or weather** gets a new glyph in the same style (a simple, bold shape) and a border colour no other badge uses. It automatically has a day and a night version.
 
 ## Usage
 
-The badge images (512 px, transparent) are in [`images/badges/`](./images/badges/), for use in an image editor. To stamp them onto a cover image:
+The badge images (512 px, transparent) are in [`images/badges/`](./images/badges/), for use in an image editor. Files are named `badge_<key>_day_512.png` and `badge_<key>_night_512.png` (`badge_day_512.png` and `badge_night_512.png` for the plain day and night). To stamp them onto a cover image:
 
 ```
 python3 tools/variant_badges.py stamp cover.png cover_badges.png day,night_rain
 ```
 
-The badges are scaled to about 11 % of the cover's width, so they stay readable in the small Workshop preview. To regenerate the images after changing a badge:
+A badge is written as `key` (day) or `key:night` (night).
+
+Each badge is 7.5 % of the cover's width by default, so they stay readable in the small Workshop preview without covering much of the picture. Use `--scale 0.09` (or any other share) to change it. To regenerate the images after changing a badge:
 
 ```
 python3 tools/variant_badges.py icons docs/images/badges

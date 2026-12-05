@@ -1,33 +1,43 @@
 """Variant badges for Workshop cover images.
 
 Small rounded icons in the top-right corner of a cover image that show which
-variants of the map exist. One badge per map variant (a rainy night is one
-badge, not "night" + "rain"). See docs/variant-badges.md.
+variants of the map exist. The background shows the time of day (light = day,
+dark = night), the glyph shows the weather or the event. See docs/variant-badges.md.
 
 Needs Python 3 and Pillow (pip install pillow).
 
 Usage (from the repository root):
   python3 tools/variant_badges.py icons docs/images/badges          # write the badge PNGs (512 px)
-  python3 tools/variant_badges.py stamp COVER OUT day,night_rain    # stamp badges onto a cover image
+  python3 tools/variant_badges.py stamp COVER OUT day,rain:night    # stamp badges onto a cover image
+  python3 tools/variant_badges.py stamp COVER OUT day,rain:night --scale 0.09   # badge size as a share of the width
+
+A badge is KEY or KEY:night. Without ":night" it is the day (light) version.
+"day" is always light, "night" and "night_rain" are always dark.
 """
 import math, os, sys
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 SS = 4                      # supersampling for smooth edges
-BG = (14, 19, 27, 215)      # badge background
+BG = (14, 19, 27, 248)      # night badge background (opaque enough that the cover does not show through)
 WHITE = (240, 244, 248, 255)
+# day badges: very light grey background, the glyph in the badge's own border colour
+# night badges: dark background (BG), white glyph
+BG_LIGHT = (242, 243, 245, 250)
+# the Christmas tree is drawn in this marker colour, so badge() can find it and paint it green
+TREE = (239, 244, 248, 255)
+TREE_GREEN = (52, 150, 80)
+SHADOW_ROOM = 0.08          # transparent room around a badge for its shadow, as a share of its size
 VARIANTS = {
     #  name     accent colour       glyph
     'day':    ((242, 182, 50),  'sun'),
     'rain':   ((92, 160, 235),  'rain'),
     'winter': ((150, 215, 245), 'snow'),
     'night':  ((170, 150, 240), 'moon'),
-    'night_rain': ((120, 140, 245), 'moon_rain'),   # a rainy night: one variant, one badge
     'xmas':   ((225, 70, 70),   'tree'),             # Christmas edition (decorations), not just snow
     'halloween': ((240, 130, 40), 'pumpkin'),        # Halloween edition
     'easter': ((130, 205, 120), 'egg'),               # Easter edition
-    'night_xmas': ((225, 70, 70), 'tree_moon'),        # Christmas at night: the xmas badge with a moon
     'lunar_new_year': ((215, 170, 60), 'lantern'),   # Lunar New Year edition
+    'night_rain': ((120, 140, 245), 'moon_rain'),    # the one exception: a rainy night with its own glyph (night only)
     'classic': ((45, 190, 170), 'crt'),               # Classic edition (a remake true to the original 1.6 map)
 }
 
@@ -98,8 +108,8 @@ def _moon_rain(d, s):
 def _tree(d, s):
     # three stacked tiers, a trunk and a star on top
     for top, bot, half in ((0.28, 0.46, 0.14), (0.39, 0.59, 0.19), (0.50, 0.72, 0.24)):
-        d.polygon([(s*0.5, s*top), (s*(0.5+half), s*bot), (s*(0.5-half), s*bot)], fill=WHITE)
-    d.rectangle([s*0.46, s*0.72, s*0.54, s*0.80], fill=WHITE)
+        d.polygon([(s*0.5, s*top), (s*(0.5+half), s*bot), (s*(0.5-half), s*bot)], fill=TREE)
+    d.rectangle([s*0.46, s*0.72, s*0.54, s*0.80], fill=TREE)
     cx, cy, R, r = s*0.5, s*0.235, s*0.07, s*0.03
     pts = [(cx + (R if i % 2 == 0 else r)*math.sin(math.radians(i*36)), cy - (R if i % 2 == 0 else r)*math.cos(math.radians(i*36))) for i in range(10)]
     d.polygon(pts, fill=(242, 182, 50, 255))
@@ -140,20 +150,6 @@ def _egg(d, s):
     for x, y in ((0.42, 0.36), (0.58, 0.36), (0.50, 0.30), (0.39, 0.74), (0.50, 0.77), (0.61, 0.74)):
         r = s*0.025; d.ellipse([s*x-r, s*y-r, s*x+r, s*y+r], fill=T)
 
-def _tree_moon(d, s):
-    # the Christmas tree, shifted left, with a small crescent moon in the top right corner
-    T = (0, 0, 0, 0); dx = -0.06
-    for top, bot, half in ((0.28, 0.46, 0.14), (0.39, 0.59, 0.19), (0.50, 0.72, 0.24)):
-        d.polygon([(s*(0.5+dx), s*top), (s*(0.5+dx+half), s*bot), (s*(0.5+dx-half), s*bot)], fill=WHITE)
-    d.rectangle([s*(0.46+dx), s*0.72, s*(0.54+dx), s*0.80], fill=WHITE)
-    cx, cy, R, r = s*(0.5+dx), s*0.235, s*0.07, s*0.03
-    pts = [(cx + (R if i % 2 == 0 else r)*math.sin(math.radians(i*36)), cy - (R if i % 2 == 0 else r)*math.cos(math.radians(i*36))) for i in range(10)]
-    d.polygon(pts, fill=(242, 182, 50, 255))
-    mx, my, mr = s*0.73, s*0.27, s*0.10
-    d.ellipse([mx-mr, my-mr, mx+mr, my+mr], fill=WHITE)
-    o = s*0.05
-    d.ellipse([mx-mr+o, my-mr-o*0.7, mx+mr+o, my+mr-o*0.7], fill=T)
-
 def _lantern(d, s):
     # red paper lantern with gold caps, ribs cut out of it and a tassel
     T = (0, 0, 0, 0); RED = (220, 55, 55, 255); GOLD = (242, 182, 50, 255)
@@ -167,6 +163,15 @@ def _lantern(d, s):
     for x in (0.45, 0.50, 0.55):                       # tassel
         d.line([(s*0.5, s*0.75), (s*x, s*0.88)], fill=GOLD, width=int(s*0.022))
 
+GLYPHS = {'sun': _sun, 'rain': _rain, 'snow': _snow, 'moon': _moon, 'tree': _tree, 'pumpkin': _pumpkin, 'egg': _egg, 'lantern': _lantern, 'moon_rain': _moon_rain}
+
+def parse(spec):
+    # 'rain:night' -> ('rain', True); 'day' is always day, 'night' always night
+    name, _, time = spec.partition(':')
+    if name not in VARIANTS: raise SystemExit(f'unknown badge: {name}')
+    night = (time == 'night') or name in ('night', 'night_rain')
+    if name == 'day': night = False
+    return name, night
 def _crt(d, s):
     # old CRT monitor on a stand, "1.6" in a blocky pixel font on its screen
     T = (0, 0, 0, 0)
@@ -189,34 +194,63 @@ def _crt(d, s):
 
 GLYPHS = {'sun': _sun, 'rain': _rain, 'snow': _snow, 'moon': _moon, 'moon_rain': _moon_rain, 'tree': _tree, 'pumpkin': _pumpkin, 'egg': _egg, 'tree_moon': _tree_moon, 'lantern': _lantern, 'crt': _crt}
 
-def badge(name, size=512):
+def badge(spec, size=512):
+    name, night = parse(spec); light = not night
     accent, glyph = VARIANTS[name]
     S = size * SS
     im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     pad = S * 0.04; rad = S * 0.22; bw = S * 0.035
     d.rounded_rectangle([pad, pad, S-pad, S-pad], radius=rad, fill=accent + (255,))
-    d.rounded_rectangle([pad+bw, pad+bw, S-pad-bw, S-pad-bw], radius=rad-bw, fill=BG)
+    d.rounded_rectangle([pad+bw, pad+bw, S-pad-bw, S-pad-bw], radius=rad-bw, fill=BG_LIGHT if light else BG)
     g = Image.new('RGBA', (S, S), (0, 0, 0, 0)); GLYPHS[glyph](ImageDraw.Draw(g), S)
+    r, gg, b, a = g.split()
+    if light:
+        # paint the white parts of the glyph in the border colour; coloured accents (gold star, red lantern ...) keep theirs
+        white = Image.eval(Image.merge('RGB', (r, gg, b)).convert('L'), lambda v: 255 if v > 225 else 0)
+        ink = Image.new('RGBA', (S, S), accent + (255,)); ink.putalpha(Image.composite(a, Image.new('L', (S, S), 0), white))
+        g = Image.composite(ink, g, white)
+    if glyph == 'tree':
+        # the Christmas tree itself is green in both themes (found by its exact drawing colour)
+        diff = ImageChops.difference(Image.merge('RGB', (r, gg, b)), Image.new('RGB', (S, S), TREE[:3])).split()
+        tm = ImageChops.lighter(ImageChops.lighter(diff[0], diff[1]), diff[2]).point(lambda v: 255 if v == 0 else 0)
+        green = Image.new('RGBA', (S, S), TREE_GREEN + (255,)); green.putalpha(Image.composite(a, Image.new('L', (S, S), 0), tm))
+        g = Image.composite(green, g, tm)
     im.alpha_composite(g)
-    im = im.resize((size, size), Image.LANCZOS)
-    # soft shadow so the badge reads on bright covers too
-    sh = Image.new('RGBA', (size, size), (0, 0, 0, 0)); sh.putalpha(im.getchannel('A').point(lambda v: v*0.55))
-    sh = sh.filter(ImageFilter.GaussianBlur(size*0.03))
-    out = Image.new('RGBA', (size, size), (0, 0, 0, 0)); out.alpha_composite(sh, (int(size*0.01), int(size*0.02))); out.alpha_composite(im)
-    return out
+    # soft shadow so the badge reads on bright covers too. It is drawn on a larger canvas (SHADOW_ROOM
+    # on every side) and blurred before scaling down, so it is smooth and never cut off at the edge.
+    M = round(S * SHADOW_ROOM)
+    out = Image.new('RGBA', (S + 2*M, S + 2*M), (0, 0, 0, 0))
+    sh = Image.new('RGBA', out.size, (0, 0, 0, 0))
+    sh.paste((0, 0, 0, 255), (M + int(S*0.01), M + int(S*0.025)), im.getchannel('A').point(lambda v: int(v*0.5)))
+    out.alpha_composite(sh.filter(ImageFilter.GaussianBlur(S*0.03)))
+    out.alpha_composite(im, (M, M))
+    full = size + 2*round(size*SHADOW_ROOM)
+    return out.resize((full, full), Image.LANCZOS)
 
-def stamp(cover_path, out_path, names, scale=0.11, margin=0.025, gap=0.012):
+def badge_canvas(spec, total=512):
+    # a badge with its shadow, the whole image exactly `total` pixels wide (for the PNG files)
+    inner = round(total / (1 + 2*SHADOW_ROOM))
+    return badge(spec, inner).resize((total, total), Image.LANCZOS)
+
+def stamp(cover_path, out_path, names, scale=0.075, margin=0.025, gap=0.012):
     cover = Image.open(cover_path).convert('RGBA'); W, H = cover.size
-    b = round(min(W, H) * scale / 0.11 * 0.11 if W < H else W * scale)
+    b = round(W * scale)
     b = max(32, min(b, round(H * 0.28)))
     x = W - round(W * margin) - b; y = round(W * margin)
     for n in reversed(names):          # first variant ends up leftmost
-        cover.alpha_composite(badge(n, b), (x, y)); x -= b + round(W * gap)
+        img = badge(n, b); m = (img.width - b) // 2          # the badge itself is b wide, plus its shadow room
+        cover.alpha_composite(img, (x - m, y - m)); x -= b + round(W * gap)
     cover.convert('RGB').save(out_path)
 
 if __name__ == '__main__':
     if sys.argv[1] == 'icons':
         os.makedirs(sys.argv[2], exist_ok=True)
-        for n in VARIANTS: badge(n).save(os.path.join(sys.argv[2], f'badge_{n}_512.png'))
+        for n in VARIANTS:
+            if n == 'day': badge_canvas('day').save(os.path.join(sys.argv[2], 'badge_day_512.png'))
+            elif n in ('night', 'night_rain'): badge_canvas(n).save(os.path.join(sys.argv[2], f'badge_{n}_512.png'))
+            else:
+                badge_canvas(n).save(os.path.join(sys.argv[2], f'badge_{n}_day_512.png'))
+                badge_canvas(n + ':night').save(os.path.join(sys.argv[2], f'badge_{n}_night_512.png'))
     elif sys.argv[1] == 'stamp':
-        stamp(sys.argv[2], sys.argv[3], sys.argv[4].split(','))
+        scale = float(sys.argv[sys.argv.index('--scale') + 1]) if '--scale' in sys.argv else 0.075
+        stamp(sys.argv[2], sys.argv[3], sys.argv[4].split(','), scale=scale)
