@@ -1,0 +1,74 @@
+// Snowy version of hr_dust_tile_03.vmat (hr_dust_snow_tile_03.vmat) for a winter variant.
+// Layer 1 is the original Dust II ground. The snow layers come from cobblestone_ground_2a_snow_blend_1.vmat:
+// layer 2 (snow_mix_2) replaces the sand that Valve vertex painted along the edges and corners,
+// so the existing paint turns into snow drifts; layer 3 (snow_footsteps_1) can be painted for trampled paths.
+
+Layer0
+{
+	shader "csgo_environment_blend.vfx"
+
+	F_ENABLE_LAYER_3 1
+	F_USE_NEW_BLENDING 1
+
+	//---- Fog ----
+	g_bFogEnabled "1"
+
+	//---- Color ----
+	g_flModelTintAmount "1.000"
+	g_vColorTint "[1.000000 1.000000 1.000000 0.000000]"
+
+	//---- Layer 1 (hr_dust_tile_03 base) ----
+	TextureAmbientOcclusion1 "materials/default/default_ao.tga"
+	TextureColor1 "materials/de_dust2_long/hr_dust_tile_03_color.png"
+	TextureNormal1 "materials/de_dust2_long/hr_dust_tile_03_normal.png"
+	TextureRoughness1 "materials/de_dust2_long/hr_dust_tile_03_f462f7f4_rough.png"
+	TextureMetalness1 "[0.000000 0.000000 0.000000 0.000000]"
+	TextureHeight1 "materials/de_dust2_long/hr_dust_tile_03_blendmod_blend.png" // from TextureBlendModulation: gives the blend edge its pattern
+	TextureTintMask1 "[1.000000 1.000000 1.000000 0.000000]"
+
+	//---- Layer 2 (snow_mix_2, snow, vertex painted) ----
+	g_flBlendSoftness2 "0.066"
+	g_bSnowLayer2 "1"
+	g_vTexCoordScale2 "[1.300000 1.300000 0.000000 0.000000]"
+	TextureAmbientOcclusion2 "materials/de_dust2_long/snow_mix_2_15bbc94f_ao.png"
+	TextureColor2 "materials/de_dust2_long/snow_mix_2_color.png"
+	TextureNormal2 "materials/de_dust2_long/snow_mix_2_normal.png"
+	TextureRoughness2 "materials/de_dust2_long/snow_mix_2_344ea967_rough.png"
+	TextureMetalness2 "materials/de_dust2_long/snow_mix_2_height_a4972e1c_metal.png"
+	TextureHeight2 "materials/de_dust2_long/snow_mix_2_height.png"
+	TextureTintMask2 "materials/de_dust2_long/snow_mix_2_height_a4972e1c_mask.png"
+
+	g_flUnderlyingHeightMapInfluence2 "1"
+
+	//---- Layer 3 (snow_footsteps_1, snow, vertex painted) ----
+	g_flBlendSoftness3 "0.061"
+	g_bSnowLayer3 "1"
+	g_vTexCoordScale3 "[1.300000 1.300000 0.000000 0.000000]"
+	TextureAmbientOcclusion3 "materials/de_dust2_long/snow_footsteps_1_612d6d38_ao.png"
+	TextureColor3 "materials/de_dust2_long/snow_footsteps_1_color.png"
+	TextureNormal3 "materials/de_dust2_long/snow_footsteps_1_normal.png"
+	TextureRoughness3 "materials/de_dust2_long/snow_footsteps_1_8ce05a33_rough.png"
+	TextureMetalness3 "materials/de_dust2_long/snow_footsteps_1_height_b411ca_metal.png"
+	TextureHeight3 "materials/de_dust2_long/snow_footsteps_1_height.png"
+	TextureTintMask3 "materials/de_dust2_long/snow_footsteps_1_height_b411ca_mask.png"
+
+	g_flUnderlyingHeightMapInfluence3 "2"
+
+	//---- Snow glints (from the cobblestone snow material) ----
+	g_flSnowGlintIntensity "1"
+	g_flSnowGlintSparkle "1"
+	g_flSnowGlintTwinkleAmount "0.02"
+	g_flSnowGlintTwinkleSpeed "5"
+
+	//---- Texture Address Mode ----
+	g_nTextureAddressModeU "0" // Wrap
+	g_nTextureAddressModeV "0" // Wrap
+
+	SystemAttributes
+	{
+		PhysicsSurfaceProperties "tile"
+		PhysicsSurfaceProperties1 "tile"
+		PhysicsSurfaceProperties2 "snow"
+		PhysicsSurfaceProperties3 "snow"
+	}
+}
